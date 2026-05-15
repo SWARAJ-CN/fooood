@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Food - Responsive</title>
+    <link rel="stylesheet" href="./index.css">
+    <link rel="shortcut icon" href="./assets/food-svgrepo-com.svg" type="image/x-icon">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    />
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"
+        integrity="sha512-0X0pG62hJNN3vP6fQtbDNRsTA70vsK1tnE+bBZ5qTqL0U8nyJlcQFV3ayhtq/Y5cHIzoHmr18bODsPwhj/KgkQ=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    ></script>
+    
+</head>
+
+<body>
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-img">
+                <img src="./assets/food-svgrepo-com.svg" alt="" height="30">
+            </div>
+            <p class="name">DREAM FOOD</p>
+        </a>
+
+        <div class="search">
+            <input type="search" id="item-search" placeholder="Fetching your location....">
+        </div>
+        <div class="hamb">
+            <label for="ham-check">
+                <svg class="ham-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </label>
+        </div>
+
+        <input type="checkbox" id="ham-check">
+
+        <div class="menus">
+            <span><a href="./index.html">Home</a></span>
+            <span><a href="./menu.html">Menu</a></span>
+            <span><a href="./cart.html">Cart</a></span>
+            <span><a href="./orders.html">Orders</a></span>
+            <span><a href="./admin/admin.html">sellers</a></span>
+        </div>
+        <div class="user-access">
+            <!-- <button class="login-register" id="auth-button">Login</button> -->
+            <a href="./cart.html" class="cart-icon-link" title="View Cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </a>
+            <span class="user-letter" id="user-letter">G</span>
+        </div>
+    </nav>
+    <!-- hero section  -->
+    <div class="hero">
+        <img src="./assets/hero.jpg" alt="">
+    </div>
+
+    <!-- popular section -->
+
+    <div class=" ForYou">
+        <span class="greet">For You</span>
+        <!-- food cards -->
+        <div class="card-container">
+
+            <dotlottie-wc src="https://lottie.host/a2bce75e-9656-4792-9d12-149e1e31532b/OgK5G5gWWy.lottie"
+                style="width: 300px;height: 300px" autoplay loop>
+            </dotlottie-wc>
+
+            
+
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <span class="ex-heading">Explore our Menu</span>
+        
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Legal</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Install App</h4>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <div class="app-btn-text">
+                            <span>Download on the</span>
+                            <strong>App Store</strong>
+                        </div>
+                    </a>
+                    <a href="#" class="app-btn">
+                        <div class="app-btn-text">
+                            <span>GET IT ON</span>
+                            <strong>Google Play</strong>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                © <span id="year">0000</span> DREAM FOOD Inc. All rights reserved.
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- profile card -->
+           <div class="blur">
+                <div class="profile_card">
+                    <span class="letter"> G </span>
+                    <span class="fullNamw">Guest</span>
+                    <span class="session"></span>
+                    <span class="phone">0000000000</span>
+                    <span class="postcode">111 111 </span>
+                    <span class="area"> area </span>
+                    <span class="city"> city </span>
+                    <span class="state"> state </span>
+                    <span class="country">Country</span>
+                    <button id="logout">Logout</button>
+                </div>
+           </div>
+    <!-- profile card end -->
+
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.10/dist/dotlottie-wc.js" type="module"></script>
+    <script src="./index.js" defer></script>
+</body>
+
+</html>

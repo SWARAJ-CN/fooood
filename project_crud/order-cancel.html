@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancel Order</title>
+  <link rel="stylesheet" href="./index.css">
+  <style>
+    .cancel-center {
+      max-width: 700px;
+      margin: 80px auto;
+      background: white;
+      border-radius: 24px;
+      padding: 36px 30px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    }
+    .cancel-heading {
+      font-size: 2rem;
+      color: #1b4d3e;
+      margin-bottom: 18px;
+    }
+    .cancel-note {
+      color: #475569;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .order-detail {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+      background: #f8fafc;
+    }
+    .order-detail strong {
+      display:block;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    .cancel-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+    }
+    .cancel-btn,
+    .back-btn {
+      padding: 14px 20px;
+      border-radius: 14px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      text-decoration:none;
+    }
+    .cancel-btn {
+      background:#d63031;
+      color:white;
+    }
+    .cancel-btn:hover {
+      background:#b92b27;
+    }
+    .back-btn {
+      background:#e2e8f0;
+      color:#334155;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html" class="logo">
+      <div class="logo-img">
+        <img src="./assets/food-svgrepo-com.svg" alt="" height="30">
+      </div>
+      <p class="name">DREAM FOOD</p>
+    </a>
+    <div class="menus">
+      <span><a href="./index.html">Home</a></span>
+      <span><a href="./menu.html">Menu</a></span>
+      <span><a href="./cart.html">Cart</a></span>
+      <span><a href="./orders.html">Orders</a></span>
+    </div>
+  </nav>
+
+  <div class="cancel-center">
+    <div class="cancel-heading">Cancel Your Order</div>
+    <div class="cancel-note" id="cancel-note">Review this order and confirm cancellation if you want to stop the delivery.</div>
+    <div class="order-detail" id="cancel-order-detail"></div>
+    <div class="cancel-actions">
+      <button id="confirm-cancel" class="cancel-btn">Confirm Cancel</button>
+      <a href="./orders.html" class="back-btn">Go Back to Orders</a>
+    </div>
+  </div>
+
+  <script src="./order-cancel.js" defer></script>
+</body>
+</html>

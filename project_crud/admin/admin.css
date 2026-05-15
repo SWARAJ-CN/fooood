@@ -1,0 +1,381 @@
+/* 1. Global Reset & Base Styles */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+body {
+    background-color: #e9ecef;
+    overflow: hidden; /* Prevents body scroll to keep app-like feel */
+}
+
+/* 2. Main Layout Container */
+.container {
+    width: 100%;
+    height: 100vh; /* Full screen height */
+    display: flex;
+    flex-direction: row;
+}
+
+/* 3. Sidebar Styles */
+.side-bar {
+    width: 20%;
+    min-width: 250px;
+    padding: 20px 10px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #1b4332;
+    z-index: 10;
+}
+
+.heading {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.heading i {
+    background-color: #74c69d;
+    color: #1b4332;
+    padding: 10px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+.admin-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* 4. Navigation Buttons */
+nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+nav button {
+    width: 90%;
+    padding: 12px;
+    font-weight: 700;
+    color: #b7e4c7;
+    border-radius: 8px;
+    background-color: transparent;
+    outline: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: left;
+    padding-left: 20px;
+    transition: all 0.3s ease;
+}
+
+nav button:hover {
+    background-color: #2d6a4f;
+    color: white;
+}
+
+nav button:focus {
+    background-color: #40916c;
+    color: white;
+    border-color: #74c69d;
+}
+
+nav button.active {
+    background-color: #40916c;
+    color: white;
+    border-color: #74c69d;
+}
+
+/* 5. Main Content Area (Add Items) */
+.add-items {
+    width: 80%;
+    height: 100vh;
+    padding: 50px;
+    background-color: #f8f9fa;
+    overflow-y: auto; /* Content scrolls while sidebar stays fixed */
+    display: flex;
+    justify-content: center;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 650px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+.form-container h2 {
+    color: #1b4332;
+    margin-bottom: 30px;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 6. Form Elements */
+.input-group {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+label {
+    font-weight: 700;
+    color: #2d6a4f;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+    padding: 14px;
+    border: 1.5px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+    background-color: #fcfcfc;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #74c69d;
+    background-color: white;
+}
+
+/* 7. Dashed Image Upload & Preview */
+.custom-upload {
+    width: 100%;
+    min-height: 200px;
+    border: 2px dashed #b7e4c7;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f1f8f5;
+    overflow: hidden;
+    position: relative;
+    margin-top: 5px;
+}
+
+.custom-upload:hover {
+    border-color: #40916c;
+    background-color: #e9f5ef;
+}
+
+#preview-container {
+    text-align: center;
+    padding: 20px;
+    pointer-events: none; /* Allows click to pass through to the label */
+}
+
+#preview-container i {
+    font-size: 3rem;
+    color: #74c69d;
+    margin-bottom: 12px;
+}
+
+#upload-text {
+    color: #52b788;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#image-preview {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 8px;
+    display: none; /* Hidden until JS triggers it */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* 8. Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: #1b4332;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background-color: #2d6a4f;
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.main-content {
+    width: 80%;
+    height: 100vh;
+    padding: 50px;
+    background-color: #f8f9fa;
+    overflow-y: auto;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.list-container {
+    width: 100%;
+    max-width: 1100px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.list-container h2 {
+    color: #1b4332;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #e9f4ea;
+    border-radius: 12px;
+    color: #1b4332;
+    font-weight: 700;
+}
+
+.items-list,
+.orders-list {
+    display: grid;
+    gap: 20px;
+}
+
+.item-card,
+.order-card {
+    border: 1px solid #dee2e6;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8faf8;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+}
+
+.item-card {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    padding: 18px;
+    align-items: center;
+}
+
+.item-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.item-details,
+.order-details {
+    display: grid;
+    gap: 10px;
+}
+
+.item-details h3,
+.order-details h3 {
+    margin: 0;
+    color: #1b4332;
+}
+
+.item-details p,
+.order-details p,
+.order-details span {
+    margin: 0;
+    color: #34403b;
+    font-size: 0.95rem;
+}
+
+.order-meta {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: white;
+}
+
+.order-meta strong {
+    color: #1b4332;
+}
+
+.order-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.order-actions select,
+.order-actions button {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    font-size: 0.95rem;
+}
+
+.order-actions button {
+    background: #1b4332;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+.order-actions button:hover {
+    background: #2d6a4f;
+}

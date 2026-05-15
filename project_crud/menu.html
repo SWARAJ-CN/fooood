@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Dream Food</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <nav>
+        <a href="./index.html" class="logo">
+            <div class="logo-img">
+                <img src="./assets/food-svgrepo-com.svg" alt="" height="30">
+            </div>
+            <p class="name">DREAM FOOD</p>
+        </a>
+
+        <div class="search">
+            <input type="search" id="item-search" placeholder="Search menu items...">
+        </div>
+        <div class="hamb">
+            <label for="ham-check">
+                <svg class="ham-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </label>
+        </div>
+
+        <input type="checkbox" id="ham-check">
+
+        <div class="menus">
+            <span><a href="./index.html">Home</a></span>
+            <span><a href="./menu.html">Menu</a></span>
+            <span><a href="./cart.html">Cart</a></span>
+            <span><a href="./orders.html">Orders</a></span>
+            <span><a href="./admin/admin.html">sellers</a></span>
+        </div>
+        <div class="user-access">
+            <a href="./cart.html" class="cart-icon-link" title="View Cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </a>
+            <span class="user-letter" id="user-letter">G</span>
+        </div>
+    </nav>
+
+    <main class="ForYou" style="padding: 30px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:flex-end; margin-bottom:20px;">
+            <div>
+                <h1 class="greet">Our Menu</h1>
+                <p style="color:#555; max-width:620px;">Browse all available food items. Use the search, category, and price filters to narrow the selection.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <button id="clear-filters" style="padding: 12px 18px; border:none; background:#023e7d; color:white; border-radius:10px; cursor:pointer;">Clear Filters</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <input type="search" id="filter-search" class="filter-search" placeholder="Search products...">
+            <select id="category-filter" class="filter-select"></select>
+            <select id="price-filter" class="filter-select">
+                <option value="all">All prices</option>
+                <option value="under-200">Under ₹200</option>
+                <option value="200-500">₹200 - ₹500</option>
+                <option value="500-1000">₹500 - ₹1000</option>
+                <option value="above-1000">Above ₹1000</option>
+            </select>
+        </div>
+
+        <div id="menu-products" class="menu-card-container"></div>
+        <div id="no-results" style="display:none; padding: 24px; color:#495057; font-size:1.1rem;">No products matched your filters.</div>
+    </main>
+
+    <script src="./menu.js" defer></script>
+</body>
+</html>

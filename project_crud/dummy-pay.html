@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dummy Pay</title>
+  <link rel="stylesheet" href="./index.css">
+  <style>
+    .pay-center {
+      max-width: 520px;
+      margin: 100px auto;
+      background: white;
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+    .pay-title {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: #1b4d3e;
+    }
+    .pay-message {
+      font-size: 1rem;
+      color: #475569;
+      margin-bottom: 30px;
+    }
+    .spinner {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      border: 10px solid #e2e8f0;
+      border-top-color: #ff6b35;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .pay-details {
+      background: #f1f5f2;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      color: #334155;
+    }
+    .pay-details div {
+      margin-bottom: 10px;
+    }
+    .pay-link {
+      display:inline-block;
+      margin-top:20px;
+      color:#ff6b35;
+      text-decoration:none;
+      font-weight:700;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html" class="logo">
+      <div class="logo-img">
+        <img src="./assets/food-svgrepo-com.svg" alt="" height="30">
+      </div>
+      <p class="name">DREAM FOOD</p>
+    </a>
+    <div class="menus">
+      <span><a href="./index.html">Home</a></span>
+      <span><a href="./menu.html">Menu</a></span>
+      <span><a href="./cart.html">Cart</a></span>
+      <span><a href="./orders.html">Orders</a></span>
+    </div>
+  </nav>
+
+  <div class="pay-center">
+    <div class="pay-title">Dummy Pay</div>
+    <div class="spinner"></div>
+    <div class="pay-message" id="pay-message">Processing payment for your order...</div>
+    <div class="pay-details" id="pay-details"></div>
+    <a href="./orders.html" class="pay-link" id="order-link" style="display:none;">View Your Orders</a>
+  </div>
+
+  <script src="./dummy-pay.js" defer></script>
+</body>
+</html>

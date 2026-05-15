@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Noodles</title>
+    <link rel="stylesheet" href="./index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d3436;
+            --accent: #d63031;
+            --success: #27ae60;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --border: #edf2f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Product Card --- */
+        .product-card {
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+        }
+
+        @media (min-width: 768px) {
+            .product-card { flex-direction: row; }
+            .product-image, .product-info { flex: 1; }
+        }
+
+        .product-image {
+            background: #f1f2f6;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 400px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: var(--success);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-title {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .sku {
+            color: #b2bec3;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 25px;
+        }
+
+        .description h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .description p {
+            line-height: 1.7;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        .meta {
+            border-top: 1px solid var(--border);
+            padding-top: 25px;
+            margin-bottom: 35px;
+        }
+
+        .meta-item {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .stock-count { color: var(--success); font-weight: 600; }
+
+        /* --- Actions --- */
+        .actions { display: flex; gap: 15px; }
+
+        .quantity {
+            display: flex;
+            border: 1px solid #dfe6e9;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .quantity button {
+            background: #fff;
+            border: none;
+            padding: 0 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .quantity input {
+            width: 45px;
+            text-align: center;
+            border: none;
+            font-weight: 600;
+            background: #fff;
+        }
+
+        .add-btn {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover { background: #000; transform: translateY(-2px); }
+
+        /* --- Related Foods Section --- */
+        .related-section {
+            margin-top: 60px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 2px;
+            background: var(--border);
+            flex: 1;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .related-item {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 15px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .related-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--border);
+        }
+
+        .related-img {
+            width: 100%;
+            height: 180px;
+            background: #f1f2f6;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .related-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .related-price {
+            color: var(--accent);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-img">
+                <img src="./assets/food-svgrepo-com.svg" alt="" height="30">
+            </div>
+            <p class="name">DREAM FOOD</p>
+        </a>
+
+        <div class="search">
+            <input type="search" id="item-search" placeholder="Search products...">
+        </div>
+        <div class="hamb">
+            <label for="ham-check">
+                <svg class="ham-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </label>
+        </div>
+
+        <input type="checkbox" id="ham-check">
+
+        <div class="menus">
+            <span><a href="./index.html">Home</a></span>
+            <span><a href="./menu.html">Menu</a></span>
+            <span><a href="./cart.html">Cart</a></span>
+            <span><a href="./orders.html">Orders</a></span>
+            <span><a href="./admin/admin.html">sellers</a></span>
+        </div>
+        <div class="user-access">
+            <a href="./cart.html" class="cart-icon-link" title="View Cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </a>
+            <span class="user-letter" id="user-letter">G</span>
+        </div>
+    </nav>
+
+<div class="container">
+    <!-- Main Product -->
+    <div class="product-card">
+        <div class="product-image">
+            <span class="badge">Veg</span>
+            <img src="data:image/webp;base64,UklGRny/AABXRUJQVlA4WAoAAA" alt="Noodles">
+        </div>
+
+        <div class="product-info">
+            <div class="header">
+                <h1 class="product-title">Noodles</h1>
+                <p class="sku">ID: 1778737650846</p>
+            </div>
+
+            <p class="price">₹199</p>
+
+            <div class="description">
+                <h3>The Story</h3>
+                <p>Ramen noodles in a sweet & spicy Korean-style Gochujang barbeque sauce with marinated steak, napa and red cabbage, and spinach, topped with cucumber, scallions and cilantro.</p>
+            </div>
+
+            <div class="meta">
+                <div class="meta-item">
+                    <strong>Stock:</strong>
+                    <span class="stock-count">30 units left</span>
+                </div>
+                <div class="meta-item">
+                    <strong>Seller:</strong>
+                    <span style="color: #0984e3;">teaspot@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <div class="quantity">
+                    <button>-</button>
+                    <input type="number" value="1">
+                    <button>+</button>
+                </div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Foods -->
+    <div class="related-section">
+        <h2 class="section-title">Related Foods</h2>
+        <div class="related-grid" id="related-grid"></div>
+    </div>
+</div>
+
+<script src="./details.js" defer></script>
+</body>
+</html>

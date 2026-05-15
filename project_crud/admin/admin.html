@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DREAM-FOOD | SELLER</title>
+    <link rel="stylesheet" href="./admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"
+        integrity="sha512-0X0pG62hJNN3vP6fQtbDNRsTA70vsK1tnE+bBZ5qTqL0U8nyJlcQFV3ayhtq/Y5cHIzoHmr18bODsPwhj/KgkQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="side-bar">
+            <span class="heading">
+                <i class="fa-solid fa-user-tie"></i>
+                <p class="admin-name">DREAM FOOD SELLER PANEL</p>
+            </span>
+
+            <nav>
+                <button id="nav-add-item" class="active"> ADD ITEM </button>
+                <button id="nav-all-items"> ALL ITEMS </button>
+                <button id="nav-total-orders"> TOTAL ORDERS </button>
+                <button id="nav-admin-settings"> ADMIN SETTINGS </button>
+            </nav>
+        </div>
+
+
+
+        <div class="main-content">
+            <section id="add-items" class="panel active">
+                <div class="form-container">
+                <h2><i class="fa-solid fa-plus"></i> Add New Food Item</h2>
+                <form id="food-form">
+                    <div class="input-group">
+                        <label for="food-name">Food Name</label>
+                        <input type="text" id="food-name" placeholder="e.g. Spicy Pepperoni Pizza" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="food-description">description</label>
+                        <input type="text" id="food-description" placeholder="Product description" required>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="category">Category</label>
+                            <select id="category">
+                                <option value="veg">Vegetarian</option>
+                                <option value="non-veg">Non-Vegetarian</option>
+                                <option value="drinks">Beverages</option>
+                                <option value="dessert">Desserts</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="price">Price ($)</label>
+                            <input type="number" id="price" placeholder="0.00" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="quantity"> Stock Quantity</label>
+                        <input type="number" id="quantity" placeholder="00"required min="0">
+                    </div>
+
+
+                    <div class="input-group">
+                        <label>Food Image</label>
+                        <label for="upload" class="custom-upload">
+                            <div id="preview-container">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p id="upload-text">Click to upload or drag image</p>
+                                <img id="image-preview" src="#" alt="Preview" style="display: none;">
+                            </div>
+                            <input type="file" id="upload" accept="image/*" hidden>
+                        </label>
+                    </div>
+
+                    <button class="submit-btn" id="addProduct">Publish Item</button>
+                </form>
+            </div>
+            </section>
+
+            <section id="all-items" class="panel hidden">
+                <div class="list-container">
+                    <h2><i class="fa-solid fa-box-open"></i> All Uploaded Items</h2>
+                    <div class="summary-row"><span>Total Items:</span> <strong id="total-items-count">0</strong></div>
+                    <div id="items-list" class="items-list"></div>
+                </div>
+            </section>
+
+            <section id="total-orders" class="panel hidden">
+                <div class="list-container">
+                    <h2><i class="fa-solid fa-clipboard-list"></i> Total Orders</h2>
+                    <div class="summary-row"><span>Total Orders:</span> <strong id="total-orders-count">0</strong></div>
+                    <div id="orders-list" class="orders-list"></div>
+                </div>
+            </section>
+
+            <section id="admin-settings" class="panel hidden">
+                <div class="list-container">
+                    <h2><i class="fa-solid fa-cog"></i> Admin Settings</h2>
+                    <p>Settings coming soon. Use the other tabs to manage items and orders.</p>
+                </div>
+            </section>
+        </div>
+
+
+    </div>
+</body>
+<script type="module" src="admin.js"></script>
+
+</html>
